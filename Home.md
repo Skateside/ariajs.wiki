@@ -90,32 +90,32 @@ This is a similar system to the [`<details>` and `<summary>` elements](https://c
 Here is a list of all currently supported WAI-ARIA attributes, the `aria` property that works with that attribute, the constructor used for the attribute and any white-list of tokens.
 
 <table>
-    <caption>WAI-ARIA attributes supported by <code>aria.js</code></caption>
+    <caption>WAI-ARIA attributes supported by `aria.js`</caption>
     <thead>
         <tr>
             <th scope="col">Attribute</th>
             <th scope="col"><code>aria</code> Property</th>
             <th scope="col">Constructor</th>
-            <th scope="col">Accepted Tokens</th>
+            <th scope="col">Accespted Tokens</th>
         </tr>
     </thead>
     <tbody>
         <tr>
             <td><code>aria-activedescendant</code></td>
             <td><code>activedescendant</code></td>
-            <td><a href="#">ARIA.Reference</a></td>
+            <td>[[ARIA.Reference]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-atomic</code></td>
             <td><code>atomic</code></td>
-            <td><a href="#">ARIA.State</a></td>
+            <td>[[ARIA.State]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-autocomplete</code></td>
             <td><code>autocomplete</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td>
                 <ul>
                     <li>none</li>
@@ -128,43 +128,43 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-busy</code></td>
             <td><code>busy</code></td>
-            <td><a href="#">ARIA.State</a></td>
+            <td>[[ARIA.State]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-checked</code></td>
             <td><code>checked</code></td>
-            <td><a href="#">ARIA.Tristate</a></td>
+            <td>[[ARIA.Tristate]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-colcount</code></td>
             <td><code>colcount</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-colindex</code></td>
             <td><code>colindex</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-colspan</code></td>
             <td><code>colspan</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-controls</code></td>
             <td><code>controls</code></td>
-            <td><a href="#">ARIA.ReferenceList</a></td>
+            <td>[[ARIA.ReferenceList]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-current</code></td>
             <td><code>current</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td>
                 <ul>
                     <li>false (either <code>false</code> or <code>"false"</code>)</li>
@@ -180,25 +180,25 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-describedby</code></td>
             <td><code>describedby</code></td>
-            <td><a href="#">ARIA.ReferenceList</a></td>
+            <td>[[ARIA.ReferenceList]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-details</code></td>
             <td><code>details</code></td>
-            <td><a href="#">ARIA.Reference</a></td>
+            <td>[[ARIA.Reference]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-disabled</code></td>
             <td><code>disabled</code></td>
-            <td><a href="#">ARIA.State</a></td>
+            <td>[[ARIA.State]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-dropeffect</code></td>
             <td><code>dropeffect</code></td>
-            <td><a href="#">ARIA.List</a></td>
+            <td>[[ARIA.List]]</td>
             <td>
                 <ul>
                     <li>none</li>
@@ -213,31 +213,31 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-errormessage</code></td>
             <td><code>errormessage</code></td>
-            <td><a href="#">ARIA.Reference</a></td>
+            <td>[[ARIA.Reference]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-expanded</code></td>
             <td><code>expanded</code></td>
-            <td><a href="#">ARIA.UndefinedState</a></td>
+            <td>[[ARIA.UndefinedState]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-flowto</code></td>
             <td><code>flowto</code></td>
-            <td><a href="#">ARIA.ReferenceList</a></td>
+            <td>[[ARIA.ReferenceList]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-grabbed</code></td>
             <td><code>grabbed</code></td>
-            <td><a href="#">ARIA.UndefinedState</a></td>
+            <td>[[ARIA.UndefinedState]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-haspopup</code></td>
             <td><code>haspopup</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td>
                 <ul>
                     <li>false (either <code>false</code> or <code>"false"</code>)</li>
@@ -253,13 +253,13 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-hidden</code></td>
             <td><code>hidden</code></td>
-            <td><a href="#">ARIA.UndefinedState</a></td>
+            <td>[[ARIA.UndefinedState]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-invalid</code></td>
             <td><code>invalid</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td>
                 <ul>
                     <li>false (either <code>false</code> or <code>"false"</code>)</li>
@@ -272,31 +272,31 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-keyshortcuts</code></td>
             <td><code>keyshortcuts</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-label</code></td>
             <td><code>label</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-labelledby</code></td>
             <td><code>labelledby</code> or <code>labeledby</code></td>
-            <td><a href="#">ARIA.ReferenceList</a></td>
+            <td>[[ARIA.ReferenceList]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-level</code></td>
             <td><code>level</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-live</code></td>
             <td><code>live</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td>
                 <ul>
                     <li>off</li>
@@ -308,25 +308,25 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-modal</code></td>
             <td><code>modal</code></td>
-            <td><a href="#">ARIA.State</a></td>
+            <td>[[ARIA.State]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-multiline</code></td>
             <td><code>multiline</code></td>
-            <td><a href="#">ARIA.State</a></td>
+            <td>[[ARIA.State]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-multiselectable</code></td>
             <td><code>multiselectable</code></td>
-            <td><a href="#">ARIA.State</a></td>
+            <td>[[ARIA.State]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-orientation</code></td>
             <td><code>orientation</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td>
                 <ul>
                     <li>undefined (either <code>undefined</code> or <code>"undefined"</code>)</li>
@@ -338,37 +338,37 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-owns</code></td>
             <td><code>owns</code></td>
-            <td><a href="#">ARIA.ReferenceList</a></td>
+            <td>[[ARIA.ReferenceList]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-placeholder</code></td>
             <td><code>placeholder</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-posinset</code></td>
             <td><code>posinset</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-pressed</code></td>
             <td><code>pressed</code></td>
-            <td><a href="#">ARIA.Tristate</a></td>
+            <td>[[ARIA.Tristate]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-readonly</code></td>
             <td><code>readonly</code></td>
-            <td><a href="#">ARIA.State</a></td>
+            <td>[[ARIA.State]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-relevant</code></td>
             <td><code>relevant</code></td>
-            <td><a href="#">ARIA.List</a></td>
+            <td>[[ARIA.List]]</td>
             <td>
                 <ul>
                     <li>additions</li>
@@ -381,49 +381,49 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-required</code></td>
             <td><code>required</code></td>
-            <td><a href="#">ARIA.State</a></td>
+            <td>[[ARIA.State]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-roledescription</code></td>
             <td><code>roledescription</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-rowcount</code></td>
             <td><code>rowcount</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-rowindex</code></td>
             <td><code>rowindex</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-rowspan</code></td>
             <td><code>rowspan</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-selected</code></td>
             <td><code>selected</code></td>
-            <td><a href="#">ARIA.UndefinedState</a></td>
+            <td>[[ARIA.UndefinedState]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-setsize</code></td>
             <td><code>setsize</code></td>
-            <td><a href="#">ARIA.Integer</a></td>
+            <td>[[ARIA.Integer]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-sort</code></td>
             <td><code>sort</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td>
                 <ul>
                     <li>none</li>
@@ -436,31 +436,31 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         <tr>
             <td><code>aria-valuemax</code></td>
             <td><code>valuemax</code></td>
-            <td><a href="#">ARIA.Number</a></td>
+            <td>[[ARIA.Number]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-valuemin</code></td>
             <td><code>valuemin</code></td>
-            <td><a href="#">ARIA.Number</a></td>
+            <td>[[ARIA.Number]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-valuenow</code></td>
             <td><code>valuenow</code></td>
-            <td><a href="#">ARIA.Number</a></td>
+            <td>[[ARIA.Number]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>aria-valuetext</code></td>
             <td><code>valuetext</code></td>
-            <td><a href="#">ARIA.Property</a></td>
+            <td>[[ARIA.Property]]</td>
             <td></td>
         </tr>
         <tr>
             <td><code>role</code></td>
             <td></td>
-            <td><a href="#">ARIA.List</a></td>
+            <td>[[ARIA.List]]</td>
             <td>
                 <ul>
                     <li>alert</li>
