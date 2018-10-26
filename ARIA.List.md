@@ -206,4 +206,4 @@ for (let listItem of div.role) {
 - `aria.relevant` ¹
 - `role`
 
-¹ These attributes have a white-list of accepted tokens. See the main page for more details.
+¹ These attributes have a white-list of accepted tokens. See [[home]] for more details.
