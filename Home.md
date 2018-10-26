@@ -96,7 +96,7 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
             <th scope="col">Attribute</th>
             <th scope="col"><code>aria</code> Property</th>
             <th scope="col">Constructor</th>
-            <th scope="col">Accespted Tokens</th>
+            <th scope="col">Accepted Tokens</th>
         </tr>
     </thead>
     <tbody>
