@@ -1,6 +1,6 @@
 # ARIA.List
 
-A version of [`ARIA.Property`](#) that can contain multiple, unique values which are rendered in the attribute as a space-separated string. Individual items can be accessed using the `.item()` method but not through numeric indices.
+A version of [[ARIA.Property]] that can contain multiple, unique values which are rendered in the attribute as a space-separated string. Individual items can be accessed using the `.item()` method but not through numeric indices.
 
 The `ARIA.List` is based on the [`DOMTokenList`](https://developer.mozilla.org/en-US/docs/Web/API/DOMTokenList) (such as [`classList`](https://developer.mozilla.org/en-US/docs/Web/API/Element/classList)) so attempting to set a value containing whitespace or an empty string will throw an exception.
 
@@ -32,7 +32,7 @@ div.role.add("alert", "banner");
 div.role.value; // -> "alert application article banner";
 ```
 
-The items being added are checked against a pattern (see `.setPattern()` in [`ARIA.Property`](#)) or a white-list of tokens (see `.setToken()` in [`ARIA.Property`](#)). For example, with "role", abstract roles are not white-listed.
+The items being added are checked against a pattern (see `.setPattern()` in [[ARIA.Property]]) or a white-list of tokens (see `.setToken()` in [[ARIA.Property]]). For example, with "role", abstract roles are not white-listed.
 
 ```js
 // Assuming:
@@ -197,8 +197,8 @@ for (let listItem of div.role) {
 
 ## Hierarchy
 
-1. [`ARIA.Property`](#)
-2. `ARIA.List`
+1. [[ARIA.Property]]
+2. **ARIA.List**
 
 ## Properties that use `ARIA.List`
 
