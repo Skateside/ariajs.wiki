@@ -90,7 +90,7 @@ This is a similar system to the [`<details>` and `<summary>` elements](https://c
 Here is a list of all currently supported WAI-ARIA attributes, the `aria` property that works with that attribute, the constructor used for the attribute and any white-list of tokens.
 
 <table>
-    <caption>WAI-ARIA attributes supported by `aria.js`</caption>
+    <caption>WAI-ARIA attributes supported by <code>aria.js</code></caption>
     <thead>
         <tr>
             <th scope="col">Attribute</th>
