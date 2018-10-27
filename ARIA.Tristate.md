@@ -18,7 +18,7 @@ div.aria.checked.get(); // -> "mixed"
 2. [[ARIA.State]]
 3. **ARIA.Tristate**
 
-## Properties that use `ARIA.Tritate`
+## Properties that use `ARIA.Tristate`
 
 - `aria.checked`
 - `aria.pressed`
