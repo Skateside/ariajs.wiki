@@ -82,7 +82,7 @@ document.getElementById("example-9").aria.describedby; // -> null
 2. [[ARIA.List]]
 3. **ARIA.ReferenceList**
 
-## Properties that use `ARIA.Reference`
+## Properties that use `ARIA.ReferenceList`
 
 - `aria.controls`
 - `aria.describedby`
