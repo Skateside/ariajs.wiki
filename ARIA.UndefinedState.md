@@ -1,18 +1,26 @@
 # ARIA.UndefinedState
 
-A version of [[ARIA.State]] that also allows the value to be `undefined`. Either the `undefined` literal or the string `"undefined"` will be accepted. If no arguments are passed to the `.set()` method, it is treated as though `undefined` was passed. The `.get()` method can return `undefined`.
+A version of [[ARIA.State]] that also allows the value to be `undefined`. Either the `undefined` literal or the string `"undefined"` will be accepted. The value can return `undefined`.
 
 ```js
-// Markup: <div id="example">
-var div = document.getElementById("example");
+// Markup: <div id="example-1">
+var div = document.getElementById("example-1");
 
-div.aria.checked.get(); // -> ""
-div.aria.checked = undefined;
-// Markup is now: <div id="example" aria-hidden="undefined">
-div.aria.checked.get(); // -> undefined
-div.aria.checked = true;
-// Markup is now: <div id="example" aria-hidden="true">
-div.aria.checked.get(); // -> true
+div.aria.grabbed = "undefined";
+// Markup is now: <div id="example-1" aria-grabbed="undefined">
+div.aria.grabbed; // -> undefined
+div.aria.grabbed = true;
+// Markup is now: <div id="example-1" aria-grabbed="true">
+div.aria.grabbed; // -> true
+```
+
+## Default value
+
+Before the attribute has been assigned, the value will be `null`. Be sure to check against `null` with strict equality (`===`) so that you do not confuse `null` (attribute not set) with `undefined` (attribute value is `"undefined"`).
+
+```js
+// Markup: <div id="example-2">
+document.getElementById("example-2").aria.expanded; // -> null
 ```
 
 ## Hierarchy
