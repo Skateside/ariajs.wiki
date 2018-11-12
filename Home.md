@@ -96,7 +96,7 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
             <th scope="col">Attribute</th>
             <th scope="col"><code>aria</code> Property</th>
             <th scope="col">Constructor</th>
-            <th scope="col">Accepted Tokens</th>
+            <th scope="col">Valid Tokens</th>
         </tr>
     </thead>
     <tbody>
@@ -459,7 +459,7 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         </tr>
         <tr>
             <td><code>role</code></td>
-            <td></td>
+            <td><code>role</code></td>
             <td>[[ARIA.List]]</td>
             <td>
                 <ul>
@@ -534,6 +534,12 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
                     <li>treeitem</li>
                 </ul>
             </td>
+        </tr>
+        <tr>
+            <td><code>tabindex</code></td>
+            <td><code>tabindex</code></td>
+            <td>[[ARIA.Integer]]</td>
+            <td>Any integer between -32768 and 32767 inclusive</td>
         </tr>
     </tbody>
 </table>
