@@ -15,36 +15,23 @@ Imagine a simple disclosure widget.
 </div>
 ```
 
-`aria.js` can access the information in the WAI-ARIA attributes in a simple and intuative way.
+`aria.js` can access the information in the WAI-ARIA attributes in a simple and intuitive way.
 
 ```js
 var button = document.querySelector("button");
-button.aria.expanded.get(); // -> false
-button.aria.controls.get(); // -> [<div id="my-content">]
+button.aria.expanded; // -> false
+button.aria.controls; // -> [<div id="my-content">]
 ```
 
-You can also use `.set()` to manipulate the values or just assign the value as a short-cut.
+You can assign the values to the `aria` properties and the markup will be updated.
 
 ```js
-// These two statements do the same thing:
-button.aria.expanded.set(true);
 button.aria.expanded = true;
+// Button markup is now:
+// <button type="button" aria-expanded="true" aria-controls="my-content">
 ```
 
-In either case, the markup will be updated.
-
-```html
-<button type="button" aria-expanded="true" aria-controls="my-content">
-    More information
-</button>
-<div id="my-content" hidden>
-    Lorem ipsum dolor sit amet ...
-</div>
-```
-
-## Building up that widget
-
-For a more complete example, imagine the same disclosure widget as raw markup and watch as we use `aria.js` to add all the necessary accessibility features.
+This allows you to quickly build widgets with all the appropriate WAI-ARIA attributes.
 
 ```html
 <button type="button">
@@ -83,7 +70,7 @@ Now the markup will look like this and the button will toggle the visibility of 
 </div>
 ```
 
-This is a similar system to the [`<details>` and `<summary>` elements](https://css-tricks.com/quick-reminder-that-details-summary-is-the-easiest-way-ever-to-make-an-accordion/).
+This is a simple [Disclosure (show/hide) widget](https://www.w3.org/TR/wai-aria-practices-1.1/#disclosure) which mimics the functionality of the [`<details>` and `<summary>` elements](https://css-tricks.com/quick-reminder-that-details-summary-is-the-easiest-way-ever-to-make-an-accordion/).
 
 ## Suported attributes
 
