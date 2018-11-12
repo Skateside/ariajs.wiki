@@ -1,15 +1,24 @@
 # ARIA.Tristate
 
-A version of [[ARIA.State]] that also allows for the value `"mixed"`. The `.get()` method will either return a boolean or `"mixed"`.
+A version of [[ARIA.State]] that also allows for the value `"mixed"`. The value will either return a boolean or `"mixed"`.
 
 ```js
-// Markup: <div id="example" aria-checked="true">
-var div = document.getElementById("example");
+// Markup: <div id="example-1" aria-checked="true">
+var div = document.getElementById("example-1");
 
-div.aria.checked.get(); // -> true
+div.aria.checked; // -> true
 div.aria.checked = "mixed";
 // Markup is now: <div id="example" aria-checked="mixed">
-div.aria.checked.get(); // -> "mixed"
+div.aria.checked; // -> "mixed"
+```
+
+## Default value
+
+Before the attribute has been assigned, the value will be `null`.
+
+```js
+// Markup: <div id="example-2">
+document.getElementById("example-2").aria.pressed; // -> null
 ```
 
 ## Hierarchy
