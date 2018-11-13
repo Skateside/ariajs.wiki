@@ -1,76 +1,113 @@
 # aria.js
 
-`aria.js` is a JavaScript library designed to simplify working with WAI-ARIA attributes.
+A helper library for working with WAI-ARIA attributes, designed to make manipulating them as simple as possible.
 
-## Example
+## How to use the library
 
-Imagine a simple disclosure widget.
+The library optionally adds a new property to all elements: `aria`, containing properties for all WAI-ARIA attributes.
 
-```html
-<button type="button" aria-expanded="false" aria-controls="my-content">
-    More information
-</button>
-<div id="my-content" hidden>
-    Lorem ipsum dolor sit amet ...
-</div>
-```
+- Set attributes quickly and logically.
 
-`aria.js` can access the information in the WAI-ARIA attributes in a simple and intuitive way.
+  ```js
+  // <div id="set-1">
+  document.getElementById("set-1").aria.label = "Just testing";
+  // <div id="set-1" aria-label="Just testing">
 
-```js
-var button = document.querySelector("button");
-button.aria.expanded; // -> false
-button.aria.controls; // -> [<div id="my-content">]
-```
+  // <div id="set-2">
+  document.getElementById("set-2").aria.checked = true;
+  // <div id="set-2" aria-checked="true">
 
-You can assign the values to the `aria` properties and the markup will be updated.
+  // <div id="set-3-1">
+  // <div id="set-3-2">
+  document.getElementById("set-3-1").aria.controls = document.getElementById("set-3-2");
+  // <div id="set-3-1" aria-controls="set-3-2">
+  // <div id="set-3-2">
+  ```
 
-```js
-button.aria.expanded = true;
-// Button markup is now:
-// <button type="button" aria-expanded="true" aria-controls="my-content">
-```
+- White-list valid tokens and see warnings when trying to set different values (warnings can be disabled by setting a property on the global `ARIA` variable).
 
-This allows you to quickly build widgets with all the appropriate WAI-ARIA attributes.
+  ```js
+  // <div id="white-list-1">
+  document.getElementById("white-list-1").aria.live = "probably";
+  // <div id="white-list-1">
+  // warns: "aria.js: 'probably' is not a valid token for the 'aria-live' attribute"
+  ```
 
-```html
-<button type="button">
-    More information
-</button>
-<div>
-    Lorem ipsum dolor sit amet ...
-</div>
-```
+- Get sensible values from the properties.
 
-```js
-var button = document.querySelector("button");
-var content = document.querySelector("div");
+  ```js
+  // <div id="get-1" aria-placeholder="Hello world">
+  document.getElementById("get-1").aria.placeholder;
+  // -> "Hello world"
 
-button.aria.expanded = !content.hidden;
-button.aria.controls = content;
+  // <div id="get-2" aria-busy="true">
+  document.getElementById("get-2").aria.busy;
+  // -> true
 
-button.addEventListener("click", function () {
+  // <div id="get-3">
+  // <div id="get-4" aria-activedescendant="get-3">
+  document.getElementById("get-4").aria.activedescendant;
+  // -> <div id="get-3">
 
-    var wasExpanded = button.aria.expanded.get();
+  // <div id="get-5" aria-flowto="get-6">
+  // <div id="get-6">
+  document.getElementById("get-5").aria.flowto;
+  // -> [<div id="get-6">]
+  ```
 
-    content.hidden = wasExpanded;
-    button.aria.expanded = !wasExpanded;
+- Remove the attributes easily.
 
-});
-```
+  ```js
+  // <div id="remove-1" aria-modal="true">
+  document.getElementById("remove-1").aria.modal = "";
+  // <div id="remove-1">
 
-Now the markup will look like this and the button will toggle the visibility of the content.
+  // <div id="remove-2" aria-pressed="mixed">
+  delete document.getElementById("remove-2").aria.pressed;
+  // <div id="remove-2">
+  ```
 
-```html
-<button type="button" aria-expanded="true" aria-controls="anonymous-element-0">
-    More information
-</button>
-<div id="anonymous-element-0">
-    Lorem ipsum dolor sit amet ...
-</div>
-```
+  **aria.js** uses the ES6 [Proxy](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Proxy) function to listen for the `delete` operator and adds a `setTimeout`-based fallback for browsers that don't understand `Proxy`. As a result, older browsers will asynchronously remove properties with the `delete` operator. In all browsers, setting the property to an empty string (`""`) will remove the attribute instantly.
 
-This is a simple [Disclosure (show/hide) widget](https://www.w3.org/TR/wai-aria-practices-1.1/#disclosure) which mimics the functionality of the [`<details>` and `<summary>` elements](https://css-tricks.com/quick-reminder-that-details-summary-is-the-easiest-way-ever-to-make-an-accordion/).
+- Get and set roles with ease, with validation included.
+
+  ```js
+  // <div id="role-1">
+  document.getElementById("role-1").role = "button";
+  // <div id="role-1" role="button">
+  document.getElementById("role-1").role;
+  // -> ["button"]
+  ```
+
+- Enjoy some utility functions added to a global `ARIA` variable.
+
+  ```js
+  // <div id="util-1">
+  // <div class="util-2">
+  ARIA.identify(document.getElementById("util-1"));
+  // -> "util-1"
+  ARIA.identify(document.querySelector(".util-2"));
+  // -> "anonymous-element-0"
+  // <div class="util-2" id="anonymous-element-0">
+
+  ARIA.normalise("selected");
+  // -> "aria-selected"
+  ARIA.normalise("aria-haspopup");
+  // -> "aria-haspopup"
+  ```
+
+  `ARIA.normalise` has the alias `ARIA.normalize` to assist developers who know/prefer American English. The two methods are completely interchangeable - updating one will automatically change the other.
+
+- Work without the `aria` property by using an alternative interface - perfect for third-party libraries which don't control the environment (see [[Third Party]]).
+
+  ```js
+  // <div id="interface-1" aria-valuenow="10">
+  var element = new ARIA.Element(document.getElementById("interface-1"));
+  element.valuenow;
+  // -> 10
+  element.required = true;
+  // <div id="interface-1" aria-valuenow="10" aria-required="true">
+  ```
 
 ## Suported attributes
 
@@ -446,7 +483,7 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
         </tr>
         <tr>
             <td><code>role</code></td>
-            <td><code>role</code></td>
+            <td><code>role</code> (optional)</td>
             <td>[[ARIA.List]]</td>
             <td>
                 <ul>
@@ -522,11 +559,13 @@ Here is a list of all currently supported WAI-ARIA attributes, the `aria` proper
                 </ul>
             </td>
         </tr>
-        <tr>
-            <td><code>tabindex</code></td>
-            <td><code>tabindex</code></td>
-            <td>[[ARIA.Integer]]</td>
-            <td>Any integer between -32768 and 32767 inclusive</td>
-        </tr>
     </tbody>
 </table>
+
+The `role` attribute can either be manipulated using the `aria.role` property or the `role` property.
+
+```js
+// These lines achieve the same thing:
+document.getElementById("role-example").aria.role = "button";
+document.getElementById("role-example").role = "button";
+```
