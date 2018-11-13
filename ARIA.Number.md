@@ -27,23 +27,6 @@ div.aria.valuemax = "abc";
 // warns: "aria.js: 'NaN' is not a valid token for the 'aria-valuemax' attribute"
 ```
 
-Limits can be set on `ARIA.Number`. Currently, there are no instances that have this limitation, but there is an attribute made with [[ARIA.Integer]] (sub-class of `ARIA.Number`) that has a limitation.
-
-```js
-// Markup is: <div id="example-2">
-var number = new ARIA.Number(document.getElementById("element-2"), "data-number");
-
-number.setMin(10);
-number.setMax(20);
-
-number.set(15);
-// Markup is now: <div id="example-2" data-number="15">
-number.set(5);
-// warns: "aria.js: The value for the 'data-number' attribute should be at least 10, 5 given"
-number.set(25);
-// warns: "aria.js: The value for the 'data-number' attribute should be at most 20, 25 given"
-```
-
 ## Default value
 
 Before the attribute has been assigned, the value will be `null`.
