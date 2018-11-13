@@ -67,4 +67,5 @@ document.getElementById("example-4").aria.dropeffect; // -> []
 - `role` ¹ ²
 
 ¹ These attributes have a white-list of accepted tokens. See [[home]] for more details.
+
 ² The `role` property is a short-cut for `aria.role`.
