@@ -55,6 +55,3 @@ document.getElementById("example-2").aria.rowspan; // -> null
 - `aria.rowindex`
 - `aria.rowspan`
 - `aria.setsize`
-- `aria.tabindex` ¹
-
-¹ This attribute has a range of accepted values. See [[home]] for more details.
