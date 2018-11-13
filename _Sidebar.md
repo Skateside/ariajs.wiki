@@ -11,3 +11,4 @@
     - [[ARIA.UndefinedState]]
 - Using aria.js as a [[Third Party]]
 - How aria.js interacts with [[The DOM]]
+- [[Plugins]]
