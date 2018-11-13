@@ -39,7 +39,7 @@ text.aria.errormessage = error;
 // <p class="error" id="anonymous-element-0">Error: Lorem ipsum dolor ...</p>
 ```
 
-The value of the attribute is always passed through `ARIA.getById` (see [[Working with a Virtual DOM]]) and so the returned value will be `null` if the element cannot be found.
+The value of the attribute is always passed through `ARIA.getById` (see [[the DOM]]) and so the returned value will be `null` if the element cannot be found.
 
 ```js
 // Markup is: <div id="example-3" aria-activedescendant="does-not-exist">
