@@ -55,7 +55,7 @@ text1.aria.flowto = text2;
 // <p class="text-2" id="anonymous-element-0">Lorem ipsum dolor ...</p>
 ```
 
-The IDs in the attribute value are always passed through `ARIA.getById` (see [[Working with a Virtual DOM]]) when being returned so some values may end up being `null`.
+The IDs in the attribute value are always passed through `ARIA.getById` (see [[the DOM]]) when being returned so some values may end up being `null`.
 
 ```js
 // Markup is:
