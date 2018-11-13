@@ -6,19 +6,19 @@ A version of [[ARIA.Property]] that can contain multiple, unique values which ar
 // Markup: <div id="example-1" role="button">
 var div = document.getElementById("example-1");
 
-div.aria.role; // -> ["button"]
-div.aria.role = "heading";
+div.role; // -> ["button"]
+div.role = "heading";
 // Markup is now: <div id="example-1" role="heading">
 ```
 
 When setting an `AIRA.List`, you can use either a space-separated string or an array of strings. The value is trimmed before being assigned. As a result, the following calls achieve the same thing.
 
 ```js
-div.aria.role = "menuitem";
-div.aria.role = ["menuitem"];
-div.aria.role = "  menuitem  ";
-div.aria.role = [, "menuitem", ];
-div.aria.role = [, "  menuitem  ", ];
+div.role = "menuitem";
+div.role = ["menuitem"];
+div.role = "  menuitem  ";
+div.role = [, "menuitem", ];
+div.role = [, "  menuitem  ", ];
 ```
 
 Only unique values are included.
@@ -37,12 +37,12 @@ Please be aware that modifying the returned array does not affect the attribute 
 // Markup: <div id="example-3" role="button">
 var div = document.getElementById("example-3");
 
-div.aria.role.push("note");
+div.role.push("note");
 // Markup is still: <div id="example-3" role="button">
 
-var role = div.aria.role;
+var role = div.role;
 role.push("note");
-div.aria.role = role;
+div.role = role;
 // Markup is now: <div id="example-3" role="button note">
 ```
 
@@ -64,6 +64,7 @@ document.getElementById("example-4").aria.dropeffect; // -> []
 
 - `aria.dropeffect` ¹
 - `aria.relevant` ¹
-- `aria.role` ¹
+- `role` ¹ ²
 
 ¹ These attributes have a white-list of accepted tokens. See [[home]] for more details.
+² The `role` property is a short-cut for `aria.role`.
