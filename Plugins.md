@@ -44,6 +44,6 @@ The module pattern that I use when writing a plugin looks like this:
 }(window.ARIA));
 ```
 
-The naming convention I've been using is `aria.nameOfThePlugin.js`.
+The naming convention I've been using is `aria.(name of the plugin).js`. If one plugin depends on another, I've been adding the dependency name to the file name in the format `aria.(name of dependency).(name of the plugin).js`.
 
 Before making your own plugin, it's worth familiarising yourself with the [[utility functions]], how `aria.js` interacts with [[the DOM]] and `aria.js` [[classes]].
