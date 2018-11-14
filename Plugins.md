@@ -6,21 +6,27 @@ Plugins allow for additional functionality to be added to `aria.js` or for exist
 
 I've written a few plugins for additional functionality that some developers might like or optional features of the `aria.js` library.
 
-- aria.digitalPublishing.js
-
-    Adds the [Digital Publishing](https://www.w3.org/TR/dpub-aria-1.0/) roles to the white-list of valid tokens for the `role` attribute.
-
-- aria.extendNode.js
+- aria.extendNode.js ¹
 
     Adds the `aria` and `role` properties to `Node.prototype` (see [[the DOM]]). `aria.js` already has this plugin included. `aria.noExtend.js` is the `aria.js` library without this plugin (see [[third party]]).
 
 - aria.flowfrom.js
 
-    Adds support for the [MicroSoft proprietary `x-ms-aria-flowfrom` attribute](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/x-ms-aria-flowfrom).
+    Adds support for the [Microsoft proprietary `x-ms-aria-flowfrom` attribute](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/ARIA_Techniques/x-ms-aria-flowfrom).
 
 - aria.focus.js
 
     Adds utility functions for checking whether or not an element should be naturally focusable.
+
+- aria.tokens.js ¹
+
+    Adds white-lists for the WAI-ARIA attributes and issues warnings for any value that isn't in the attribute's white-list (if the attribute has one).
+
+    - aria.tokens.digitalPublishing.js
+    
+        Adds the [Digital Publishing](https://www.w3.org/TR/dpub-aria-1.0/) roles to the white-list of valid tokens for the `role` attribute.
+    
+¹ I recommend using `aria.js` with these plugins.
 
 ## Writing Your Own Plugin
 
