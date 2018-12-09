@@ -5,6 +5,7 @@ A version of [[ARIA.State]] that also allows the value to be `undefined`. Either
 ```js
 // Markup: <div id="example-1">
 var div = document.getElementById("example-1");
+div.aria = new ARIA.Element(div);
 
 div.aria.grabbed = "undefined";
 // Markup is now: <div id="example-1" aria-grabbed="undefined">
@@ -20,7 +21,8 @@ Before the attribute has been assigned, the value will be `null`. Be sure to che
 
 ```js
 // Markup: <div id="example-2">
-document.getElementById("example-2").aria.expanded; // -> null
+var aria = new ARIA.Element(document.getElementById("example-2"));
+aria.expanded; // -> null
 ```
 
 ## Hierarchy
@@ -31,7 +33,7 @@ document.getElementById("example-2").aria.expanded; // -> null
 
 ## Properties that use `ARIA.UndefinedState`
 
-- `aria.expanded`
-- `aria.grabbed`
-- `aria.hidden`
-- `aria.selected`
+- `expanded`
+- `grabbed`
+- `hidden`
+- `selected`
