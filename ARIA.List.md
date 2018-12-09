@@ -5,20 +5,21 @@ A version of [[ARIA.Property]] that can contain multiple, unique values which ar
 ```js
 // Markup: <div id="example-1" role="button">
 var div = document.getElementById("example-1");
+div.aria = new ARIA.Element(div);
 
-div.role; // -> ["button"]
-div.role = "heading";
+div.aria.role; // -> ["button"]
+div.aria.role = "heading";
 // Markup is now: <div id="example-1" role="heading">
 ```
 
 When setting an `AIRA.List`, you can use either a space-separated string or an array of strings. The value is trimmed before being assigned. As a result, the following calls achieve the same thing.
 
 ```js
-div.role = "menuitem";
-div.role = ["menuitem"];
-div.role = "  menuitem  ";
-div.role = [, "menuitem", ];
-div.role = [, "  menuitem  ", ];
+div.aria.role = "menuitem";
+div.aria.role = ["menuitem"];
+div.aria.role = "  menuitem  ";
+div.aria.role = [, "menuitem", ];
+div.aria.role = [, "  menuitem  ", ];
 ```
 
 Only unique values are included.
@@ -26,6 +27,7 @@ Only unique values are included.
 ```js
 // Markup: <div id="example-2">
 var div = document.getElementById("example-2");
+div.aria = new ARIA.Element(div);
 
 div.aria.relevant = "additions text additions";
 // Markup is now: <div id="example-2" aria-relevant="additions text">
@@ -36,13 +38,14 @@ Please be aware that modifying the returned array does not affect the attribute 
 ```js
 // Markup: <div id="example-3" role="button">
 var div = document.getElementById("example-3");
+div.aria = new ARIA.Element(div);
 
-div.role.push("note");
+div.aria.role.push("note");
 // Markup is still: <div id="example-3" role="button">
 
-var role = div.role;
+var role = div.aria.role;
 role.push("note");
-div.role = role;
+div.aria.role = role;
 // Markup is now: <div id="example-3" role="button note">
 ```
 
@@ -52,7 +55,8 @@ Before the attribute has been assigned, the value will be an empty array (`[]`).
 
 ```js
 // Markup: <div id="example-4">
-document.getElementById("example-4").aria.dropeffect; // -> []
+var aria = new ARIA.Element(document.getElementById("example-4"));
+aria.dropeffect; // -> []
 ```
 
 ## Hierarchy
@@ -62,10 +66,6 @@ document.getElementById("example-4").aria.dropeffect; // -> []
 
 ## Properties that use `ARIA.List`
 
-- `aria.dropeffect` ¹
-- `aria.relevant` ¹
-- `role` ¹ ²
-
-¹ These attributes have a white-list of accepted tokens. See [[home]] for more details.
-
-² The `role` property is a short-cut for `aria.role`.
+- `dropeffect`
+- `relevant`
+- `role`
