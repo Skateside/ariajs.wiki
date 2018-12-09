@@ -1,33 +1,22 @@
 # Using `aria.js` as a third-party
 
-By default, `aria.js` will modify the DOM and create a global variable. This can be mitigated and/or undone using 3 simple steps.
+By default, `aria.js` will create a global variable (`ARIA`), replacing the previous value with the latest library's version. The examples in this documentation also encourage you to assign the instance created by [[ARIA.Element]] to an `aria` property on the element for ease of reference. When using `aria.js` as a third-party, there are 3 things you should consider.
 
-1. Use `aria.noExtend.js` instead of `aria.js`
+1. Don't assign the `aria` property.
 
-    In the `dist` folder you will find both versions as well as minified variants (`aria.noExtend.min.js` instead of `aria.min.js`). The "noExtend" versions are the same as the main files, except that the `aria` and `role` properties aren't added to `Node.prototype` (the file is also slightly smaller as a result).
-
-2. Use `ARIA.Element` instead of the `aria` property.
-
-    The `aria` property is just a wrapper for `ARIA.Element` with the DOM node already passed to the constructor. As such, you can get the same functionality by creating your own instance of `ARIA.Element`.
+    Simply store the instance of [[ARIA.Element]] in another value. Although this isn't necessary, it's wise to leave as small a foot-print as possible when writing third-party scripts.
 
     ```js
-    // <div id="my-div">
     var aria = new ARIA.Element(document.getElementById("my-div"));
-
-    aria.label = "Hello world";
-    // <div id="my-div" aria-label="Hello world">
     ```
 
-    The `aria` property has a `role` property which will manipulate the element's `role` attribute.
+2. Don't include the `aria.extendNode.js` plugin.
 
-    ```js
-    aria.role = "button";
-    // <div id="my-div" aria-label="Hello world" role="button">
-    ```
+    The `aria.extendNode.js` plugin will add the `aria` property to elements automatically. In keeping with the previous point, simply don't include this plugin.
 
 3. Remove the global variable using `ARIA.restorePrevious()`
 
-    The various flavours of `aria.js` create a global variable called `ARIA` which contains the constructors and utility functions. You can remove this variable and restore the previous version using `ARIA.restorePrevious()`.
+    `aria.js` creates a global variable called `ARIA` which contains the constructors and utility functions. You can remove this variable and restore the previous version using `ARIA.restorePrevious()`.
 
     ```js
     var ARIA = "I am previous";
@@ -62,7 +51,7 @@ Here is a module pattern that you can use when creating third-party scripts whic
 
     "use strict";
 
-    // You code here.
+    // Your code here.
 
 }(ARIA.restorePrevious()));
 </script>
