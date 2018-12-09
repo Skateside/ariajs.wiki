@@ -4,8 +4,6 @@ A helper library for working with WAI-ARIA attributes, designed to make manipula
 
 # How to use the library
 
-The library optionally adds a new property to all elements: aria, containing properties for all WAI-ARIA attributes.
-
 * Set attributes quickly and logically.
 
   ```js
