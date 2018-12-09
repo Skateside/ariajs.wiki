@@ -1,20 +1,24 @@
 # Utility Functions
 
-`aria.js` has a few utility functions on the global `ARIA` object. There are also a few functions dedicated to working with the DOM - see [[the DOM]] for information on those methods. The `createClass` method is described in the [[classes]] page.
+`aria.js` has a few utility functions on the global `ARIA` object.
 
 Utility functions:
 - [`ARIA.addAlias`](#ariaaddalias)
+- [`ARIA.createClass`](#ariacreateclass)
+- [`ARIA.getAttribute`](#ariagetattribute)
+- [`ARIA.getById`](#ariagetbyid)
 - [`ARIA.getFactory`](#ariagetfactory)
 - [`ARIA.getPrevious`](#ariagetprevious)
 - [`ARIA.getSuffix`](#ariagetsuffix)
+- [`ARIA.hasAttribute`](#ariahasattribute)
 - [`ARIA.identify`](#ariaidentify)
 - [`ARIA.isNode`](#ariaisnode)
 - [`ARIA.makeFactory`](#ariamakefactory)
 - [`ARIA.normalise`](#arianormalise)
+- [`ARIA.removeAttribute`](#ariaremoveattribute)
 - [`ARIA.restorePrevious`](#ariarestoreprevious)
 - [`ARIA.runFactory`](#ariarunfactory)
-- [`ARIA.supplant`](#ariasupplant)
-- [`ARIA.warn`](#ariawarn)
+- [`ARIA.setAttribute`](#ariasetattribute)
 
 ## `ARIA.addAlias`
 
@@ -46,6 +50,65 @@ The source must relate to an entry in `ARIA.factories` (see [`ARIA.getFactory`](
 ```js
 ARIA.addAlias("does-not-exist", "whatever");
 // throws ReferenceError: "ARIA.factories.does-not-exist does not exist"
+```
+
+## `ARIA.createClass`
+
+```js
+/**
+ * @param  {Object} [Base=Object]
+ *         Optional parent class to inherit from. If omitted, Object is
+ *         assumed.
+ * @param  {Object} proto
+ *         Methods and properties that should be added to the newly created
+ *         constructor's prototype.
+ * @return {Function}
+ *         The constructor function.
+ */
+```
+
+Creates a constructor function. See the [[classes]] page for more information.
+
+## `ARIA.getAttribute`
+
+```js
+/**
+ * @param  {Element} element
+ *         Element whose attribute should be returned.
+ * @param  {String} string
+ *         Name of the attribute whose value should be returned.
+ * @return {String|null}
+ *         The value of the attribute or null if the attribute is not assigned
+ *         to the element.
+ */
+```
+
+A wrapper for [`Element.getAttribute`](https://developer.mozilla.org/en-US/docs/Web/API/Element/getAttribute) that's used throughout `aria.js` instead of interacting with the DOM directly. This is to aid any developer that may wish to work with a **virtual DOM**.
+
+```js
+// <div id="example">
+var div = document.getElementById("example");
+ARIA.getAttribute(div, "id"); // -> "example"
+ARIA.getAttribute(div, "class"); // -> null
+```
+
+## `ARIA.getById`
+
+```js
+/**
+ * @param  {String} id
+ *         ID of the element to find.
+ * @return {Element|null}
+ *         Element with the given ID or null if the element cannot be found.
+ */
+```
+
+A wrapper for [`document.getElementById`](https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById) that's used throughout `aria.js` instead of interacting with the DOM directly. This is to aid any developer that may wish to work with a **virtual DOM**.
+
+```js
+// <div id="exists">
+ARIA.getById("exists"); // -> <div id="exists">
+ARIA.getById("does-not-exist"); // -> null
 ```
 
 ## `ARIA.getFactory`
@@ -125,6 +188,28 @@ This function will only seek to remove the prefix. As a result, it's frequently 
 ```js
 ARIA.getSuffix("  ARIA-CONTROLS  "); // -> "  ARIA-CONTROLS  "
 ARIA.getSuffix(ARIA.normalise("  ARIA-CONTROLS  ")); // -> "controls"
+```
+
+## `ARIA.hasAttribute`
+
+```js
+/**
+ * @param  {Element} element
+ *         Element whose attribute should be checked.
+ * @param  {String} string
+ *         Name of the attribute that should be checked.
+ * @return {Boolean}
+ *         true if the element has the given attribute, false otherwise.
+ */
+```
+
+A wrapper for [`Element.hasAttribute`](https://developer.mozilla.org/en-US/docs/Web/API/Element/hasAttribute) that's used throughout `aria.js` instead of interacting with the DOM directly. This is to aid any developer that may wish to work with a **virtual DOM**.
+
+```js
+// <div id="example">
+var div = document.getElementById("example");
+ARIA.hasAttribute(div, "id"); // -> true
+ARIA.hasAttribute(div, "class"); // -> false
 ```
 
 ## `ARIA.identify`
@@ -252,6 +337,26 @@ ARIA.normalise("errormessage"); // -> "aria-errormessage"
 ARIA.normalize("errormessage"); // -> "aria-errormessage"
 ```
 
+## `ARIA.removeAttribute`
+
+```js
+/**
+ * @param {Element} element
+ *        Element whose attribute should be removed.
+ * @param {String} string
+ *        Name of the attribute that should be removed.
+ */
+```
+
+A wrapper for [`Element.removeAttribute`](https://developer.mozilla.org/en-US/docs/Web/API/Element/removeAttribute) that's used throughout `aria.js` instead of interacting with the DOM directly. This is to aid any developer that may wish to work with a **virtual DOM**.
+
+```js
+// <div id="example">
+var div = document.getElementById("example");
+ARIA.removeAttribute(div, "id"); // -> true
+// <div>
+```
+
 ## `ARIA.restorePrevious`
 
 ```js
@@ -306,62 +411,24 @@ var readonly = ARIA.runFactory("does-not-exist", div);
 // throws ReferenceError: "does-not-exist is not a recognised factory"
 ```
 
-## `ARIA.supplant`
+## `ARIA.setAttribute`
 
 ```js
 /**
- * @param  {String} string
- *         String containing placeholders.
- * @param  {Array|Object} info
- *         Info to fill the string placeholders.
- * @return {String}
- *         Populated string.
+ * @param {Element} element
+ *        Element whose attribute should be set.
+ * @param {String} string
+ *        Name of the attribute whose value should be set.
+ * @param {?} value
+ *        Value of the attribute to set.
  */
 ```
 
-A function used to populate placeholders in strings with other information. This is mainly used as part of [`ARIA.warn`](#ariawarn).
+A wrapper for [`Element.setAttribute`](https://developer.mozilla.org/en-US/docs/Web/API/Element/setAttribute) that's used throughout `aria.js` instead of interacting with the DOM directly. This is to aid any developer that may wish to work with a **virtual DOM**.
 
 ```js
-ARIA.supplant("Hello {name}", {
-    name: "world"
-});
-// -> "Hello world"
-```
-
-Be aware that `ARIA.supplant` is currently an extremely basic function. As such, there is no way to escape placeholders.
-
-## `ARIA.warn`
-
-```js
-/**
- * @param {String} message
- *        Message (and placeholders).
- * @param {Number|String} ...arguments
- *        Information to populate the message.
- */
-```
-
-`ARIA.warn` sends a warning message to the `console`. The message is passed through [`ARIA.supplant`](#ariasupplant) to fully populate it.
-
-```js
-ARIA.warn("Hello {name}", {name: "world"});
-// warns "aria.js: Hello world"
-```
-
-Warnings are triggered when trying to assign an invalid token to an attribute. These can be disabled by setting `ARIA.enableWarnings` to `false`
-
-```js
-var div = document.createElement("div");
-div.role = "abc";
-// warns: "aria.js: 'abc' is not a valid token for the 'role' attribute"
-ARIA.enableWarnings = false;
-div.role = "abc";
-// no warning
-```
-
-Currently there is only a single warning in `aria.js` and it's written in English. You can localise it by modifying the property.
-
-```js
-ARIA.WARNING_INVALID_TOKEN;
-// ->"'{0}' is not a valid token for the '{1}' attribute";
+// <div id="example">
+var div = document.getElementById("example");
+ARIA.setAttribute(div, "class", "abc123");
+// <div id="example" class="abc123">
 ```
