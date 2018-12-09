@@ -7,6 +7,7 @@ A version of [[ARIA.List]] that accepts elements.
 // <div id="example-1"></div>
 // <div id="example-2"></div>
 var one = document.getElementById("example-1");
+one.aria = new ARIA.Element(one);
 var two = document.getElementById("example-2");
 
 one.aria.controls = child;
@@ -25,6 +26,7 @@ The value can be set using a single element, a space-separated list of IDs, an a
 // <div id="example-6" class="div"></div>
 
 var div = document.getElementById("example-3");
+div.aria = new ARIA.Element(div);
 
 div.aria.owns = "example-4 example-5 example-6";
 div.aria.owns = document.querySelectorAll(".div");
@@ -47,6 +49,7 @@ If the assigned element does not have an ID, a unique one is generated and set o
 // <p class="text-1">Lorem ipsum dolor ...</p>
 // <p class="text-2">Lorem ipsum dolor ...</p>
 var text1 = document.querySelector(".text-1");
+text1.aria = new ARIA.Element(text1);
 var text2 = document.querySelector(".text-2");
 
 text1.aria.flowto = text2;
@@ -55,13 +58,14 @@ text1.aria.flowto = text2;
 // <p class="text-2" id="anonymous-element-0">Lorem ipsum dolor ...</p>
 ```
 
-The IDs in the attribute value are always passed through `ARIA.getById` (see [[the DOM]]) when being returned so some values may end up being `null`.
+The IDs in the attribute value are always passed through `ARIA.getById` (see [[Utility Functions]]) when being returned so some values may end up being `null`.
 
 ```js
 // Markup is:
 // <div id="example-7" aria-labelledby="does-not-exist example-8">
 // <div id="example-8">
-document.getElementById("example-8").aria.labelledby; 
+var aria1 = new ARIA.Element(document.getElementById("example-8"));
+aria1.labelledby; 
 // -> [null, <div id="example-8">]
 ```
 
@@ -73,7 +77,8 @@ Before the attribute has been assigned, the value will be an empty array (`[]`).
 
 ```js
 // Markup: <div id="example-9">
-document.getElementById("example-9").aria.describedby; // -> null
+var aria2 = new ARIA.Element(document.getElementById("example-9"));
+aria2.describedby; // -> null
 ```
 
 ## Hierarchy
@@ -84,8 +89,8 @@ document.getElementById("example-9").aria.describedby; // -> null
 
 ## Properties that use `ARIA.ReferenceList`
 
-- `aria.controls`
-- `aria.describedby`
-- `aria.flowto`
-- `aria.labelledby`
-- `aria.owns`
+- `controls`
+- `describedby`
+- `flowto`
+- `labelledby`
+- `owns`
