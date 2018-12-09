@@ -180,7 +180,7 @@ Here are the white-listed values for attributes that this plugin adds. Please no
 
 Abstract roles are not included in the white-list for `role` because the [WAI-ARIA 1.1](https://www.w3.org/TR/wai-aria-1.1/#abstract_roles) specifications forbid it.
 
-> Authors MUST NOT use abstract roles in content.
+> Authors **_MUST NOT_** use abstract roles in content.
 
 ## Warnings
 
