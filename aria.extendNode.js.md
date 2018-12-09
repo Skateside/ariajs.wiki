@@ -13,7 +13,7 @@ The `aria.extendNode.js` does this automatically.
 
 ```js
 var div2 = document.getElementById("extend-2");
-div.aria; // -> ARIA.Element
+div2.aria; // -> ARIA.Element
 ```
 
 The plugin also creates a `role` property as a short-cut for the `role` property from [[ARIA.Element]].
