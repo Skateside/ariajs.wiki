@@ -49,12 +49,12 @@ aria.rowspan; // -> null
 
 ## Properties that use `ARIA.Integer`
 
-- `aria.colcount`
-- `aria.colindex`
-- `aria.colspan`
-- `aria.level`
-- `aria.posinset`
-- `aria.rowcount`
-- `aria.rowindex`
-- `aria.rowspan`
-- `aria.setsize`
+- `colcount`
+- `colindex`
+- `colspan`
+- `level`
+- `posinset`
+- `rowcount`
+- `rowindex`
+- `rowspan`
+- `setsize`
