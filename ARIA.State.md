@@ -5,6 +5,7 @@ A version of [[ARIA.Property]] that accepts and returns boolean values. The valu
 ```js
 // Markup: <div id="example-1" aria-busy="true">
 var div = document.getElementById("example-1");
+div.aria = new ARIA.Element(div);
 
 div.aria.busy; // -> true
 div.aria.busy = "false";
@@ -20,7 +21,8 @@ Before the attribute has been assigned, the value will be `null`.
 
 ```js
 // Markup: <div id="example-2">
-document.getElementById("example-2").aria.atomic; // -> null
+var aria = new ARIA.Element(document.getElementById("example-2"));
+aria.atomic; // -> null
 ```
 
 ## Hierarchy
@@ -30,11 +32,11 @@ document.getElementById("example-2").aria.atomic; // -> null
 
 ## Properties that use `ARIA.State`
 
-- `aria.atomic`
-- `aria.busy`
-- `aria.disabled`
-- `aria.modal`
-- `aria.multiline`
-- `aria.multiselectable`
-- `aria.readonly`
-- `aria.required`
+- `atomic`
+- `busy`
+- `disabled`
+- `modal`
+- `multiline`
+- `multiselectable`
+- `readonly`
+- `required`
