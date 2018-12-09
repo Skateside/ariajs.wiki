@@ -225,4 +225,4 @@ Any token list passed to the [[ARIA.State]] constructor will automatically gain 
 
 The `ARIA.makeFactory` method is modified to create the value in `ARIA.tokens` if it does not already exist.
 
-¹ This can either be a string containing that value or the literal (e.g. `"true"` or `true`).
+¹ This can either be a string containing that value or the literal (e.g. `"true"` or `true`). When accessing the value, the literal is always returned.
