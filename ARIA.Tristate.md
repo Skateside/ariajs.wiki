@@ -5,6 +5,7 @@ A version of [[ARIA.State]] that also allows for the value `"mixed"`. The value 
 ```js
 // Markup: <div id="example-1" aria-checked="true">
 var div = document.getElementById("example-1");
+div.aria = new ARIA.Element(div);
 
 div.aria.checked; // -> true
 div.aria.checked = "mixed";
@@ -18,7 +19,8 @@ Before the attribute has been assigned, the value will be `null`.
 
 ```js
 // Markup: <div id="example-2">
-document.getElementById("example-2").aria.pressed; // -> null
+var aria = new ARIA.Element(document.getElementById("example-2"));
+aria.pressed; // -> null
 ```
 
 ## Hierarchy
@@ -29,5 +31,5 @@ document.getElementById("example-2").aria.pressed; // -> null
 
 ## Properties that use `ARIA.Tristate`
 
-- `aria.checked`
-- `aria.pressed`
+- `checked`
+- `pressed`
