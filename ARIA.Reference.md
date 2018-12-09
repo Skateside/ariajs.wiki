@@ -8,6 +8,7 @@ A version of [[ARIA.Property]] that accepts an element.
 //     <div id="example-2"></div>
 // </div>
 var parent = document.getElementById("example-1");
+parent.aria = new ARIA.Element(parent);
 var child = document.getElementById("example-2");
 
 parent.aria.activedescendant = child;
@@ -31,6 +32,7 @@ If the assigned element does not have an ID, a unique one is generated and set o
 // <p class="text">Lorem ipsum dolor ...</p>
 // <p class="error">Error: Lorem ipsum dolor ...</p>
 var text = document.querySelector(".text");
+text.aria = new ARIA.Element(text);
 var error = document.querySelector(".error");
 
 text.aria.errormessage = error;
@@ -39,11 +41,12 @@ text.aria.errormessage = error;
 // <p class="error" id="anonymous-element-0">Error: Lorem ipsum dolor ...</p>
 ```
 
-The value of the attribute is always passed through `ARIA.getById` (see [[the DOM]]) and so the returned value will be `null` if the element cannot be found.
+The value of the attribute is always passed through `ARIA.getById` (see [[Utility Functions]]) and so the returned value will be `null` if the element cannot be found.
 
 ```js
 // Markup is: <div id="example-3" aria-activedescendant="does-not-exist">
-document.getElementById("example-3").aria.activedescendant; // -> null
+var aria1 = new ARIA.Element(document.getElementById("example-3"));
+aria1.activedescendant; // -> null
 ```
 
 ## Default value
@@ -52,7 +55,8 @@ Before the attribute has been assigned, the value will be `null`.
 
 ```js
 // Markup: <div id="example-4">
-document.getElementById("example-4").aria.details; // -> null
+var aria2 = new ARIA.Element(document.getElementById("example-4"));
+aria2.details; // -> null
 ```
 
 ## Hierarchy
@@ -62,7 +66,7 @@ document.getElementById("example-4").aria.details; // -> null
 
 ## Properties that use `ARIA.Reference`
 
-- `aria.activedescendant`
-- `aria.details`
-- `aria.errormessage`
+- `activedescendant`
+- `details`
+- `errormessage`
 
