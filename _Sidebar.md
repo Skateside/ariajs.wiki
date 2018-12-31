@@ -9,6 +9,7 @@
     - [[ARIA.State]]
     - [[ARIA.Tristate]]
     - [[ARIA.UndefinedState]]
+- [[Observer]]
 - [[Plugins]]
     - [[aria.extendNode.js]]
     - [[aria.flowfrom.js]]
