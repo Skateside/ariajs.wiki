@@ -4,11 +4,11 @@ Emits warnings whenever a WAI-ARIA attribute is set on an element that requires 
 
 ## Requirements
 
-This plugin requires [[aria.tokens.js]]. If you need to support IE11 and don't have a polyfill for [Element#closest](https://developer.mozilla.org/en-US/docs/Web/API/Element/closest) then this plugin will also require [[aria.focus.js]].
+This plugin requires both [[aria.tokens.js]] and [[aria.focus.js]].
 
 ## New utility functions
 
-This plugin creates 3 new utility functions.
+This plugin creates 2 new utility functions.
 
 * `ARIA.makeRoleSelector`
 
@@ -28,38 +28,6 @@ This plugin creates 3 new utility functions.
     // -> '[role~="button"],[role~="heading"]'
     ```
 
-* `ARIA.closest`
-
-    ```js
-    /**
-     * @param  {Element} element
-     *         Starting element.
-     * @param  {String} selector
-     *         CSS selector of the element to find.
-     * @return {Element|null}
-     *         Either the closest element or null if the element can't be found.
-     */
-    ```
-
-    Finds the closest element to the given element that matches the given CSS selector. Since the given element is checked first, it may be returned. If a matching element cannot be found, `null` is returned. This is a wrapper/fall-back for [Element#closest](https://developer.mozilla.org/en-US/docs/Web/API/Element/closest).
-
-    ```js
-    // Markup is:
-    // <html>
-    //     <body>
-    //         <div class="one">
-    //             <article class="two">
-    //                 <span id="the-span"></span>
-    //             <article>
-    //         </div>
-    //     </body>
-    // </html>
-    var span = document.querySelector("span");
-    ARIA.closest(span, "span"); // -> <span id="the-span">
-    ARIA.closest(span, "[class]"); // -> <article class="two">
-    ARIA.closest(span, ".one"); // -> <div class="one">
-    ```
-
 * `ARIA.isRoleValid`
 
     ```js
@@ -75,7 +43,7 @@ This plugin creates 3 new utility functions.
      */
     ```
 
-    Checks to see if the given element has a role that is needs or that it has a parent with an appropriate role.
+    Checks to see if the given element has a role that it needs.
 
     ```js
     // Markup is:
@@ -89,7 +57,8 @@ This plugin creates 3 new utility functions.
     one.aria.checked = true;
     // <span id="tickbox1" aria-checked="true"></span>
     // warns: "The 'aria-checked' attribute should be applied to an element
-    // having one of these roles: 'checkbox', 'option', 'radio', 'switch'"
+    // having one of these roles: 'checkbox', 'option', 'radio', 'switch',
+    // 'menuitemcheckbox', 'menuitemradio', 'treeitem'"
 
     two.aria.role = "checkbox";
     // <span id="tickbox2" role="checkbox"></span>
@@ -98,9 +67,13 @@ This plugin creates 3 new utility functions.
     // no warning
     ```
 
+    Please be aware that the WAI-ARIA specs may have the abstract roles listed in the roles list. These will not appear in the warning and they will not be considered valid roles due to a line in the [WAI-ARIA 1.1](https://www.w3.org/TR/wai-aria-1.1/#abstract_roles) specifications:
+
+    > Authors **_MUST NOT_** use abstract roles in content.
+
 ## New settings
 
-This plugin creates 3 new settings:
+This plugin creates 2 new settings:
 
 * `ARIA.failOnInvalidRole`
 
@@ -116,10 +89,14 @@ This plugin creates 3 new settings:
     - `{0}`: the attribute being set.
     - `{1}`: the list of valid roles.
 
-* `ARIA.WARNING_INVALID_PARENT_ROLE`
+## Adding validation rules
 
-    The error message emitted when the element doesn't have a parent with the correct role.
+The validation rules are stored in `ARIA.validRoles` - an object of attributes to accepted roles. Each key is the normalised attribute (including prefix) and the value is an array of all valid roles.
 
-    This message has two placeholders:
-    - `{0}`: the attribute being set.
-    - `{1}`: the list of valid roles.
+```js
+ARIA.validRoles["aria-checked"];
+// -> ["checkbox", "option", "radio", "switch", "menuitemcheckbox",
+//    "menuitemradio", "treeitem"]
+```
+
+You can change this object at any point but be aware that previous results will not be re-validated.
