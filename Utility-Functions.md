@@ -4,21 +4,23 @@
 
 Utility functions:
 - [`ARIA.addAlias`](#ariaaddalias)
+- [`ARIA.addPrefix`](#ariaaddprefix)
 - [`ARIA.createClass`](#ariacreateclass)
 - [`ARIA.getAttribute`](#ariagetattribute)
 - [`ARIA.getById`](#ariagetbyid)
 - [`ARIA.getFactory`](#ariagetfactory)
 - [`ARIA.getPrevious`](#ariagetprevious)
-- [`ARIA.getSuffix`](#ariagetsuffix)
 - [`ARIA.hasAttribute`](#ariahasattribute)
 - [`ARIA.identify`](#ariaidentify)
 - [`ARIA.isNode`](#ariaisnode)
 - [`ARIA.makeFactory`](#ariamakefactory)
-- [`ARIA.normalise`](#arianormalise)
+- [`ARIA.memoize`](#ariamemoize)
 - [`ARIA.removeAttribute`](#ariaremoveattribute)
+- [`ARIA.removePrefix`](#ariaremoveprefix)
 - [`ARIA.restorePrevious`](#ariarestoreprevious)
 - [`ARIA.runFactory`](#ariarunfactory)
 - [`ARIA.setAttribute`](#ariasetattribute)
+
 
 ## `ARIA.addAlias`
 
@@ -33,7 +35,7 @@ Utility functions:
  */
 ```
 
-Adds one or more aliases for a source factory. The source and aliases should be the suffix of the attribute (see [`ARIA.getSuffix`](#ariagetsuffix)).
+Adds one or more aliases for a source factory. The source and aliases should be the suffix of the attribute (see [`ARIA.removePrefix`](#ariaremoveprefix)).
 
 ```js
 var div = document.createElement("div");
@@ -50,6 +52,39 @@ The source must relate to an entry in `ARIA.factories` (see [`ARIA.getFactory`](
 ```js
 ARIA.addAlias("does-not-exist", "whatever");
 // throws ReferenceError: "ARIA.factories.does-not-exist does not exist"
+```
+
+## `ARIA.addPrefix`
+
+```js
+/**
+ * @param {String} attribute
+ *        Attribute that should be prefixed with "aria-", if it isn't already.
+ */
+```
+
+Adds the "aria-" prefix to an attribute if the prefix isn't already there. It also trims the value and converts it into lower case.
+
+```js
+ARIA.addPrefix("busy"); // -> "aria-busy"
+ARIA.addPrefix("BUSY"); // -> "aria-busy"
+ARIA.addPrefix("  busy  "); // -> "aria-busy"
+ARIA.addPrefix("aria-busy"); // -> "aria-busy"
+```
+
+This function is memoized (see [`ARIA.memoize`](#ariamemoize)) and the cache is called `ARIA.prefixCache`.
+
+```js
+ARIA.prefixCache; // -> {}
+ARIA.addPrefix("busy"); // -> "aria-busy"
+ARIA.prefixCache; // -> { busy: "aria-busy" }
+```
+
+`ARIA.prefixCache` maps the raw value given to a result. Although you can use it to add translations for spelling mistakes, a better place to put them would be `ARIA.translate` - a map of conversions to results after the given value has been trimmed and converted to lower case.
+
+```js
+ARIA.translate.budy = "aria-busy"; // Common typo
+ARIA.addPrefix("budy"); // -> "aria-busy"
 ```
 
 ## `ARIA.createClass`
@@ -153,43 +188,6 @@ ARIA.getPrevious(); // -> "I am previous"
 
 This utility function is used to restore the previous version in [`ARIA.restorePrevious`](#ariarestoreprevious)
 
-## `ARIA.getSuffix`
-
-```js
-/**
-* @param  {String} attribute
-*         Attribute whose suffix should be returned.
-* @return {String}
-*         Suffix of the attribute.
- */
-```
-
-A WAI-ARIA attribute is made of two parts: the `aria-` prefix and the suffix. `ARIA.getSuffix` returns the suffix.
-
-```js
-ARIA.getSuffix("aria-label"); // -> "label"
-```
-
-If the WAI-ARIA prefix cannot be identified, the value is returned.
-
-```js
-ARIA.getSuffix("data-attribute"); // -> "data-attribute"
-```
-
-Whenever a suffix is identified, the result is added to `ARIA.suffixMap`. This allows you to add your own modification in if `ARIA.getSuffix` wouldn't normally make the conversion correctly.
-
-```js
-ARIA.suffixMap["data-attribute"] = "attribute";
-ARIA.getSuffix("data-attribute"); // -> "attribute"
-```
-
-This function will only seek to remove the prefix. As a result, it's frequently combined with [`ARIA.normalise`](#arianormalise).
-
-```js
-ARIA.getSuffix("  ARIA-CONTROLS  "); // -> "  ARIA-CONTROLS  "
-ARIA.getSuffix(ARIA.normalise("  ARIA-CONTROLS  ")); // -> "controls"
-```
-
 ## `ARIA.hasAttribute`
 
 ```js
@@ -291,7 +289,7 @@ ARIA.isNode("text"); // -> false
  */
 ```
 
-When creating a factory, there are a few properties that need to be correctly set up. For instance, `ARIA.tokens` will need an array of valid tokens (even if that array is empty). `ARIA.makeFactory` handles that, requiring only the normalised name of the attribute (see [`ARIA.normalise`](#arianormalise)) and the constructor function for creating the property.
+When creating a factory, there are a few properties that need to be correctly set up. For instance, `ARIA.tokens` will need an array of valid tokens (even if that array is empty). `ARIA.makeFactory` handles that, requiring only the normalised name of the attribute (see [`ARIA.addPrefix`](#ariaaddprefix)) and the constructor function for creating the property.
 
 ```js
 ARIA.factories.custom = ARIA.makeFactory("aria-custom", ARIA.State);
@@ -300,41 +298,66 @@ div.aria.custom = true;
 div; // -> <div aria-custom="true"></div>
 ```
 
-## `ARIA.normalise`
+## `ARIA.memoize`
 
 ```js
 /**
- * @param  {String} attribute
- *         Attribute to normalise.
- * @return {String}
- *         Normalised attribute.
+ * @param  {Function} func
+ *         Function to cache,
+ * @param  {Function} [keyMaker]
+ *         Optional function to create the cache's key.
+ * @param  {Object} [cache]
+ *         Optional cache for the function.
+ * @return {Function}
+ *         Memoized function.
  */
 ```
 
-`ARIA.normalise` adds the WAI-ARIA prefix to the given attribute if it's not already there.
+Caches a function so that results come from the cache rather than the function execution. The only required argument is the function itself that needs caching.
 
 ```js
-ARIA.normalise("busy"); // -> "aria-busy"
-ARIA.normalise("aria-hidden"); // -> "aria-hidden"
-ARIA.normalise("  MY_crazy-aTTRibuTE   "); // -> "aria-my_crazy-attribute"
+var double = ARIA.memoize(function (n) {
+    return n * 2;
+});
+double(2); // -> 4
+double(2); // -> 4 *cache hit*
+double(3); // -> 6
+double(2); // -> 4 *cache hit*
 ```
 
-After the prefix has been added, the results are checked against `ARIA.translate` to see if a modified version should be returned instead. This allows you to correct any spelling mistakes or localisation preferences.
+The key for the cache needs to be a string since it will be stored in an object literal. This is usually done by passing the arguments through `JSON.stringify` but you can pass in a function to define the key yourself.
 
 ```js
-ARIA.normalise("labeledby"); // -> "aria-labelledby"
-
-ARIA.normalise("budy"); // -> "aria-budy" (D'oh!)
-ARIA.translate["aria-budy"] = "aria-busy";
-ARIA.normalise("budy"); // -> "aria-busy" (Woohoo!)
+var double = ARIA.memoize(
+    function (n) {
+        return n * 2;
+    },
+    function (n) {
+        return n;
+    }
+);
 ```
 
-`ARIA.normalise` has an alias of `ARIA.normalize` for developers who prefer American English. The two methods are completely interchangeable and changing one will update the other.
+The cache is a hidden object literal by default. If you want to control the cache, pass in a reference to the function.
 
 ```js
-// These two calls do the same thing.
-ARIA.normalise("errormessage"); // -> "aria-errormessage"
-ARIA.normalize("errormessage"); // -> "aria-errormessage"
+var doubleCache = {};
+var double = ARIA.memoize(
+    function (n) {
+        return n * 2;
+    },
+    function (n) {
+        return n;
+    },
+    doubleCache
+);
+
+double(2); // -> 4
+doubleCache; // -> { 2: 4 }
+double(2); // -> 4 *cache hit*
+double(3); // -> 6
+doubleCache; // -> { 2: 4, 3: 6 }
+double(2); // -> 4 *cache hit*
 ```
 
 ## `ARIA.removeAttribute`
@@ -355,6 +378,47 @@ A wrapper for [`Element.removeAttribute`](https://developer.mozilla.org/en-US/do
 var div = document.getElementById("example");
 ARIA.removeAttribute(div, "id"); // -> true
 // <div>
+```
+
+## `ARIA.removePrefix`
+
+```js
+/**
+ * @param {String} attribute
+ *        Attribute that should have the "aria-" prefix removed.
+ */
+```
+
+This function removes the "aria-" prefix from an attribute, if it has one. The value is also trimmed and converted to lower case before the prefix is removed. This is actually the same process as [`ARIA.addPrefix`](#ariaaddprefix).
+
+```js
+ARIA.removePrefix("aria-busy"); // -> "busy"
+ARIA.removePrefix("data-busy"); // -> "data-busy"
+```
+
+The function is memoized and the cache is `ARIA.suffixCache`.
+
+```js
+ARIA.suffixCache; // -> {}
+ARIA.removePrefix("aria-busy"); // -> "busy"
+ARIA.suffixCache; // -> { "aria-busy": "busy" }
+```
+
+The cache stores the raw values given to the function. If you want to create a special process for removing the prefix, add the value to `ARIA.untranslate` - this is a map that contains the processed value (trimmed and converted to lower-case) and the result.
+
+```js
+ARIA.removePrefix("x-ms-aria-flowfrom"); // -> "x-ms-aria-flowfrom"
+delete ARIA.suffixCache["x-ms-aria-flowfrom"];
+ARIA.translate["x-ms-aria-flowfrom"] = "flowfrom";
+ARIA.removePrefix("x-ms-aria-flowfrom"); // -> "flowfrom"
+ARIA.removePrefix("  x-ms-ARIA-flowFrom  "); // -> "flowfrom"
+```
+
+The prefix is identified using the regular expression stored in `ARIA.PREFIX_REGEXP`, meaning you could also adjust this regular expression to match different values.
+
+```js
+ARIA.PREFIX_REGEXP = (/^((?:x\-ms\-)?aria\-)/);
+ARIA.removePrefix("x-ms-aria-flowfrom"); // -> "flowfrom"
 ```
 
 ## `ARIA.restorePrevious`
