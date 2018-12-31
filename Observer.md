@@ -70,14 +70,14 @@ var event = observer.createEvent("my-event"); // -> CustomEvent
 
 There are a few events that `aria.js` has set up.
 
-Property | Value | `e.detail` | `e.preventDefault()` does: | Description
---- | --- | --- | --- | ---
-`ARIA.EVENT_PRE_SET` | ariajs-pre-set | `{ element, attribute, raw, value }` | Prevents the value being set. | An event that fires before the value of an attribute is set.
-`ARIA.EVENT_POST_SET` | ariajs-post-set | `{ element, attribute, raw, value }` | Nothing. | An event that fires after the value of an attribute is set.
-`ARIA.EVENT_PRE_GET` | ariajs-pre-get | `{ element, attribute }` | Prevents the value being retrieved. | An event that fires before the value of an attribute is retrieved.
-`ARIA.EVENT_POST_GET` | ariajs-post-get | `{ element, attribute }` | Nothing. | An event that fires after the value of an attribute is retrieved.
-`ARIA.EVENT_PRE_REMOVE` | ariajs-pre-remove | `{ element, attribute }` | Prevents the attribute being removed. | An event that fires before an attribute is removed.
-`ARIA.EVENT_POST_REMOVE` | ariajs-post-remove | `{ element, attribute }` | Nothing. | An event that fires after an attribute has been removed.
+Property |`e.detail` | `e.preventDefault()` does: | Description
+--- | --- | --- | ---
+`ARIA.EVENT_PRE_SET` | `{ element, attribute, raw, value }` | Prevents the value being set. | An event that fires before the value of an attribute is set.
+`ARIA.EVENT_POST_SET` | `{ element, attribute, raw, value }` | Nothing. | An event that fires after the value of an attribute is set.
+`ARIA.EVENT_PRE_GET` | `{ element, attribute }` | Prevents the value being retrieved. | An event that fires before the value of an attribute is retrieved.
+`ARIA.EVENT_POST_GET` | `{ element, attribute }` | Nothing. | An event that fires after the value of an attribute is retrieved.
+`ARIA.EVENT_PRE_REMOVE` | `{ element, attribute }` | Prevents the attribute being removed. | An event that fires before an attribute is removed.
+`ARIA.EVENT_POST_REMOVE` | `{ element, attribute }` | Nothing. | An event that fires after an attribute has been removed.
 
 Key:
 - `element`: The element being affected.
