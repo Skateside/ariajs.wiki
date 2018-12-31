@@ -88,13 +88,38 @@ A helper library for working with WAI-ARIA attributes, designed to make manipula
   // -> "anonymous-element-0"
   // <div class="util-2" id="anonymous-element-0">
 
-  ARIA.normalise("selected");
+  ARIA.addPrefix("selected");
   // -> "aria-selected"
-  ARIA.normalise("aria-haspopup");
+  ARIA.addPrefix("aria-haspopup");
   // -> "aria-haspopup"
   ```
 
-  `ARIA.normalise` has the alias `ARIA.normalize` to assist developers who know/prefer American English. The two methods are completely interchangeable - updating one will automatically change the other. See the [[Utility Functions]] page for more detials.
+  See the [[Utility Functions]] page for more details and functions.
+
+* Listen for changes and even prevent them.
+
+  ```js
+  // <div id="allow-everything">
+  // <div id="deny-everything">
+  
+  ARIA.on(ARIA.EVENT_PRE_SET, function (e) {
+
+      if (e.element.id === "deny-everything") {
+          e.preventDefault();
+      }
+      
+  });
+
+  var allow = document.getElementById("allow-everything");
+  allow.aria = new ARIA.Element(allow);
+  var deny = document.getElementById("deny-everything");
+  deny.aria = new ARIA.Element(deny);
+
+  allow.aria.label = "A normal element";
+  // <div id="allow-everything" aria-label="A normal element">
+  deny.aria.label = "An abnormal element";
+  // <div id="deny-everything">
+  ```
 
 ## Supported attributes
 
