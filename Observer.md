@@ -72,9 +72,16 @@ There are a few events that `aria.js` has set up.
 
 Property | Value | `e.detail` | `e.preventDefault()` does: | Description
 --- | --- | --- | --- | ---
-`ARIA.EVENT_PRE_SET` | ariajs-pre-set | An object with the keys `element` (the element that will have a value set), `attribute` (the attribute that will be set), `raw` (the raw value of the attribute being set) and `value` (the interpretted value of the value) | Prevents the value being set. | An event that fires before the value of an attribute is set.
-`ARIA.EVENT_POST_SET` | ariajs-post-set | An object with the keys `element` (the element that had a value set), `attribute` (the attribute that was set), `raw` (the raw value of the attribute that was set) and `value` (the interpretted value of the attribute) | Nothing. | An event that fires after the value of an attribute is set.
-`ARIA.EVENT_PRE_GET` | ariajs-pre-get | An object with the keys `element` (the element that will have an attribute value retrieved) and `attribute` (the attribute whose value will be retrieved) | Prevents the value being retrieved. | An event that fires before the value of an attribute is retrieved.
-`ARIA.EVENT_POST_GET` | ariajs-post-get | An object with the keys `element` (the element that had an attribute value retrieved), `attribute` (the attribute whose value was retrieved) and `value` (the interpretted value of the attribute) | Nothing. | An event that fires after the value of an attribute is retrieved.
-`ARIA.EVENT_PRE_REMOVE` | ariajs-pre-remove | An object with the keys `element` (the element that will have an attribute removed) and `attribute` (the attribute will be removed) | Prevents the attribute being removed. | An event that fires before an attribute is removed.
-`ARIA.EVENT_POST_REMOVE` | ariajs-post-remove | An object with the keys `element` (the element that has an attribute removed) and `attribute` (the attribute that was removed) | Nothing. | An event that fires after an attribute has been removed.
+`ARIA.EVENT_PRE_SET` | ariajs-pre-set | `{ element, attribute, raw, value }` | Prevents the value being set. | An event that fires before the value of an attribute is set.
+`ARIA.EVENT_POST_SET` | ariajs-post-set | `{ element, attribute, raw, value }` | Nothing. | An event that fires after the value of an attribute is set.
+`ARIA.EVENT_PRE_GET` | ariajs-pre-get | `{ element, attribute }` | Prevents the value being retrieved. | An event that fires before the value of an attribute is retrieved.
+`ARIA.EVENT_POST_GET` | ariajs-post-get | `{ element, attribute }` | Nothing. | An event that fires after the value of an attribute is retrieved.
+`ARIA.EVENT_PRE_REMOVE` | ariajs-pre-remove | `{ element, attribute }` | Prevents the attribute being removed. | An event that fires before an attribute is removed.
+`ARIA.EVENT_POST_REMOVE` | ariajs-post-remove | `{ element, attribute }` | Nothing. | An event that fires after an attribute has been removed.
+
+Key:
+- `element`: The element being affected.
+- `attribute`: The attribute being set, retrieved or removed.
+- `raw`: The raw value of the attribute. When setting, this is the actual value that the user passed to the `.set()` method.
+- `value`: The value of the attribute after being interpretted.
+
