@@ -78,7 +78,7 @@ Before the attribute has been assigned, the value will be an empty array (`[]`).
 ```js
 // Markup: <div id="example-9">
 var aria2 = new ARIA.Element(document.getElementById("example-9"));
-aria2.describedby; // -> null
+aria2.describedby; // -> []
 ```
 
 ## Hierarchy
